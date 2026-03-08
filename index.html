@@ -15,70 +15,55 @@
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     html,body,#root{height:100%;min-height:100dvh}
     body{font-family:'Plus Jakarta Sans',sans-serif;background:#0D0A14;color:#F0EAE2;overscroll-behavior:none}
-    ::-webkit-scrollbar{width:3px}
-    ::-webkit-scrollbar-thumb{background:#8B3A6B55;border-radius:3px}
+    ::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:#8B3A6B55;border-radius:3px}
     @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
     @keyframes heartPop{0%{transform:scale(0);opacity:0}60%{transform:scale(1.35);opacity:1}100%{transform:scale(1);opacity:1}}
     @keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
     @keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
     @keyframes matchReveal{0%{transform:scale(0.65) rotate(-6deg);opacity:0}70%{transform:scale(1.05) rotate(1deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
-    @keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(194,24,91,0.4)}50%{box-shadow:0 0 0 12px rgba(194,24,91,0)}}
     @keyframes slideIn{from{transform:translateX(40px);opacity:0}to{transform:translateX(0);opacity:1}}
-    .au{animation:fadeUp .45s ease both}
-    .au1{animation:fadeUp .45s .08s ease both}
-    .au2{animation:fadeUp .45s .16s ease both}
-    .au3{animation:fadeUp .45s .24s ease both}
-    .float{animation:float 3.5s ease-in-out infinite}
-    .match-anim{animation:matchReveal .6s cubic-bezier(.34,1.56,.64,1) both}
-    .slide{animation:slideIn .3s ease both}
-    .shimmer-text{
-      background:linear-gradient(90deg,#F48FB1,#C2185B,#F48FB1,#FFD54F,#F48FB1);
-      background-size:300% auto;
-      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-      background-clip:text;animation:shimmer 4s linear infinite
-    }
+    .au{animation:fadeUp .45s ease both}.au1{animation:fadeUp .45s .08s ease both}.au2{animation:fadeUp .45s .16s ease both}.au3{animation:fadeUp .45s .24s ease both}
+    .float{animation:float 3.5s ease-in-out infinite}.match-anim{animation:matchReveal .6s cubic-bezier(.34,1.56,.64,1) both}.slide{animation:slideIn .3s ease both}
+    .shimmer-text{background:linear-gradient(90deg,#F48FB1,#C2185B,#F48FB1,#FFD54F,#F48FB1);background-size:300% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 4s linear infinite}
     .glass{background:rgba(255,255,255,.04);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.08)}
     .glass-rose{background:rgba(194,24,91,.07);backdrop-filter:blur(20px);border:1px solid rgba(194,24,91,.18)}
-    .bg-mesh{
-      position:fixed;inset:0;z-index:-1;pointer-events:none;
-      background:
-        radial-gradient(ellipse 55% 45% at 15% 8%,rgba(139,58,107,.2) 0%,transparent 60%),
-        radial-gradient(ellipse 45% 55% at 85% 85%,rgba(194,24,91,.13) 0%,transparent 60%),
-        radial-gradient(ellipse 35% 35% at 65% 25%,rgba(21,101,192,.07) 0%,transparent 50%),
-        #0D0A14
-    }
+    .glass-red{background:rgba(180,30,30,.08);backdrop-filter:blur(20px);border:1px solid rgba(220,50,50,.2)}
+    .bg-mesh{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 55% 45% at 15% 8%,rgba(139,58,107,.2) 0%,transparent 60%),radial-gradient(ellipse 45% 55% at 85% 85%,rgba(194,24,91,.13) 0%,transparent 60%),radial-gradient(ellipse 35% 35% at 65% 25%,rgba(21,101,192,.07) 0%,transparent 50%),#0D0A14}
     .btn-p{background:linear-gradient(135deg,#C2185B,#8B3A6B);color:#fff;border:none;border-radius:14px;padding:14px 28px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:15px;cursor:pointer;transition:all .25s;width:100%}
-    .btn-p:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(194,24,91,.4)}
-    .btn-p:active{transform:translateY(0)}
-    .btn-p:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+    .btn-p:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(194,24,91,.4)}.btn-p:active{transform:translateY(0)}.btn-p:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
     .btn-o{background:transparent;color:#C2185B;border:1.5px solid rgba(194,24,91,.4);border-radius:14px;padding:13px 28px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;font-size:15px;cursor:pointer;transition:all .25s;width:100%}
     .btn-o:hover{border-color:#C2185B;background:rgba(194,24,91,.08)}
+    .btn-danger{background:linear-gradient(135deg,#c62828,#b71c1c);color:#fff;border:none;border-radius:10px;padding:8px 16px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:13px;cursor:pointer;transition:all .2s;white-space:nowrap;flex-shrink:0}
+    .btn-danger:hover{opacity:.85;transform:scale(1.03)}
+    .btn-warn{background:rgba(255,160,0,.15);color:#FFB300;border:1px solid rgba(255,160,0,.3);border-radius:10px;padding:8px 18px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:13px;cursor:pointer;transition:all .2s;white-space:nowrap;flex-shrink:0}
+    .btn-warn:hover{background:rgba(255,160,0,.28)}
     input,select,textarea{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1);border-radius:12px;padding:13px 16px;color:#F0EAE2;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;width:100%;outline:none;transition:border-color .2s}
     input:focus,select:focus,textarea:focus{border-color:#C2185B}
     input::placeholder,textarea::placeholder{color:rgba(240,234,226,.3)}
     select option{background:#1A0F22}
     .lbl{font-size:12px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:rgba(240,234,226,.45);display:block;margin-bottom:8px}
     .tag{background:rgba(194,24,91,.1);border:1px solid rgba(194,24,91,.25);color:#F48FB1;border-radius:20px;padding:5px 14px;font-size:12.5px;font-weight:500;cursor:pointer;transition:all .2s;display:inline-block;user-select:none}
-    .tag:hover{background:rgba(194,24,91,.2)}
-    .tag.on{background:rgba(194,24,91,.4);border-color:#C2185B;color:#fff}
+    .tag:hover{background:rgba(194,24,91,.2)}.tag.on{background:rgba(194,24,91,.4);border-color:#C2185B;color:#fff}
     .card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:20px;transition:all .3s;cursor:pointer;position:relative;overflow:hidden}
     .card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(194,24,91,.3),transparent)}
     .card:hover{border-color:rgba(194,24,91,.3);background:rgba(194,24,91,.06);transform:translateY(-2px)}
+    .admin-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:16px 18px;display:flex;align-items:center;gap:14px;transition:border-color .2s}
+    .admin-card:hover{border-color:rgba(255,255,255,.14)}
     .av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Cormorant Garamond',serif;flex-shrink:0}
     .av-f{background:linear-gradient(135deg,rgba(194,24,91,.15),rgba(194,24,91,.3));border:1.5px solid rgba(194,24,91,.4);color:#F48FB1}
     .av-m{background:linear-gradient(135deg,rgba(21,101,192,.15),rgba(21,101,192,.3));border:1.5px solid rgba(21,101,192,.4);color:#90CAF9}
     .av-nb{background:linear-gradient(135deg,rgba(100,60,180,.15),rgba(100,60,180,.3));border:1.5px solid rgba(100,60,180,.4);color:#CE93D8}
     .heart-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(194,24,91,.25);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:20px;transition:all .2s;flex-shrink:0;background:rgba(194,24,91,.1)}
-    .heart-btn:hover:not(.liked){background:rgba(194,24,91,.25);transform:scale(1.1)}
-    .heart-btn.liked{background:linear-gradient(135deg,#C2185B,#8B3A6B);border-color:#C2185B;animation:heartPop .4s ease both}
+    .heart-btn:hover:not(.liked){background:rgba(194,24,91,.25);transform:scale(1.1)}.heart-btn.liked{background:linear-gradient(135deg,#C2185B,#8B3A6B);border-color:#C2185B;animation:heartPop .4s ease both}
     .nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px 10px;border:none;background:transparent;cursor:pointer;color:rgba(240,234,226,.38);font-family:'Plus Jakarta Sans',sans-serif;font-size:10.5px;font-weight:500;transition:color .2s;position:relative}
-    .nav-btn.on{color:#F48FB1}
-    .nav-btn:hover{color:rgba(240,234,226,.75)}
+    .nav-btn.on{color:#F48FB1}.nav-btn:hover{color:rgba(240,234,226,.75)}
     .badge{background:linear-gradient(135deg,#C2185B,#8B3A6B);color:#fff;border-radius:10px;padding:1px 6px;font-size:10px;font-weight:700;position:absolute;top:4px;right:50%;transform:translateX(14px)}
     .divider{height:1px;background:rgba(255,255,255,.07);margin:16px 0}
     .err{color:#F48FB1;font-size:13px;margin-top:8px;text-align:center}
     .progress-bar{flex:1;height:3px;border-radius:3px;transition:all .4s}
     .match-card{background:rgba(194,24,91,.07);border:1px solid rgba(194,24,91,.22);border-radius:20px;padding:20px}
+    .overlay{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);padding:24px}
+    .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:rgba(20,20,30,.96);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 22px;font-size:14px;font-weight:500;z-index:400;white-space:nowrap;box-shadow:0 8px 32px rgba(0,0,0,.4);animation:fadeUp .3s ease both}
   </style>
 </head>
 <body>
@@ -87,6 +72,7 @@
 <script type="text/babel">
 const { useState, useEffect } = React;
 
+const ADMIN_PASSWORD = "IIMTrichy@admin2024";
 const PROGRAMS = ["MBA 2024–26","MBA 2025–27","MBA 2026–28","PGPM","FPM","Executive MBA"];
 const INTERESTS = ["Finance","Marketing","Consulting","Entrepreneurship","Tech","Operations","HR","Strategy","Research","Social Impact"];
 const SEED = [
@@ -99,53 +85,165 @@ const SEED = [
   {id:"s7",name:"Divya Krishnan",gender:"female",program:"MBA 2024–26",interests:["Research","Finance"],bio:"Quant meets qualitative. Always overthinking the fun stuff 🧠",age:23},
   {id:"s8",name:"Nikhil Gupta",gender:"male",program:"FPM",interests:["Research","Tech"],bio:"Behavioral economics & cricket stats 🏏",age:27},
 ];
+const LS="tc_v2";
+const load=()=>{try{const r=localStorage.getItem(LS);return r?JSON.parse(r):null;}catch{return null;}};
+const save=(d)=>{try{localStorage.setItem(LS,JSON.stringify(d));}catch{}};
+const initials=n=>n.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();
+const gsym=g=>g==="female"?"♀":g==="male"?"♂":"⚧";
+const avc=g=>g==="female"?"av-f":g==="male"?"av-m":"av-nb";
 
-const LS = "tc_v2";
-const load = () => { try { const r=localStorage.getItem(LS); return r?JSON.parse(r):null; } catch{return null;} };
-const save = (d) => { try{localStorage.setItem(LS,JSON.stringify(d));}catch{} };
+function Av({user,size=48}){return<div className={`av ${avc(user.gender)}`} style={{width:size,height:size,fontSize:size*.38}}>{initials(user.name)}</div>;}
 
-const initials = n => n.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();
-const gsym = g => g==="female"?"♀":g==="male"?"♂":"⚧";
-const avClass = g => g==="female"?"av-f":g==="male"?"av-m":"av-nb";
-
-function Av({user,size=48}){
-  return <div className={`av ${avClass(user.gender)}`} style={{width:size,height:size,fontSize:size*.38}}>{initials(user.name)}</div>;
+/* CONFIRM DIALOG */
+function Confirm({msg,onOk,onNo}){
+  return<div className="overlay"><div className="glass-red" style={{borderRadius:20,padding:"28px 24px",maxWidth:320,width:"100%",textAlign:"center"}}>
+    <div style={{fontSize:40,marginBottom:12}}>⚠️</div>
+    <h3 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:22,fontWeight:700,marginBottom:10}}>Are you sure?</h3>
+    <p style={{color:"rgba(240,234,226,.65)",fontSize:14,lineHeight:1.6,marginBottom:24}}>{msg}</p>
+    <div style={{display:"flex",gap:10}}>
+      <button className="btn-o" onClick={onNo} style={{fontSize:14,padding:"11px"}}>Cancel</button>
+      <button className="btn-danger" onClick={onOk} style={{flex:1,borderRadius:14,padding:"11px",fontSize:14}}>Yes, Delete</button>
+    </div>
+  </div></div>;
 }
 
-/* ── LANDING ── */
-function Landing({onGo}){
-  return(
-    <div style={{minHeight:"100dvh",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:"32px 24px",textAlign:"center"}}>
-      <div className="au" style={{marginBottom:28}}>
-        <div className="float" style={{fontSize:64,marginBottom:16}}>🌸</div>
-        <h1 className="shimmer-text" style={{fontFamily:"'Cormorant Garamond',serif",fontSize:44,fontWeight:700,lineHeight:1.1,marginBottom:8}}>Trichy Connect</h1>
-        <p style={{color:"rgba(240,234,226,.4)",fontSize:12,letterSpacing:2.5,textTransform:"uppercase",fontWeight:600}}>IIM Trichy · Exclusive Community</p>
+/* ADMIN LOGIN */
+function AdminLogin({onSuccess,onBack}){
+  const [pw,setPw]=useState("");const [err,setErr]=useState("");
+  const go=()=>{pw===ADMIN_PASSWORD?onSuccess():(setErr("Wrong password."),setPw(""));};
+  return<div style={{minHeight:"100dvh",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:"32px 24px"}}>
+    <div className="au" style={{width:"100%",maxWidth:360,textAlign:"center"}}>
+      <div style={{fontSize:48,marginBottom:16}}>🛡️</div>
+      <h2 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:30,fontWeight:700,marginBottom:6}}>Admin Panel</h2>
+      <p style={{color:"rgba(240,234,226,.4)",fontSize:14,marginBottom:28}}>Enter admin password to continue</p>
+      <label className="lbl" style={{textAlign:"left"}}>Password</label>
+      <input type="password" placeholder="Admin password" value={pw} onChange={e=>setPw(e.target.value)} onKeyDown={e=>e.key==="Enter"&&go()} autoFocus/>
+      {err&&<p className="err">{err}</p>}
+      <button className="btn-p" onClick={go} style={{marginTop:16}}>Access Admin →</button>
+      <button className="btn-o" onClick={onBack} style={{marginTop:12}}>← Back</button>
+    </div>
+  </div>;
+}
+
+/* ADMIN PANEL */
+function AdminPanel({allUsers,likes,matches,onDeleteUser,onDeleteAll,onBack}){
+  const [search,setSearch]=useState("");
+  const [filter,setFilter]=useState("all");
+  const [confirm,setConfirm]=useState(null);
+  const [toast,setToast]=useState("");
+  const showToast=msg=>{setToast(msg);setTimeout(()=>setToast(""),2800);};
+  const visible=allUsers.filter(u=>{
+    if(filter==="female"&&u.gender!=="female")return false;
+    if(filter==="male"&&u.gender!=="male")return false;
+    if(search&&!u.name.toLowerCase().includes(search.toLowerCase()))return false;
+    return true;
+  });
+  const likesSent=uid=>(likes[uid]||[]).length;
+  const likesGot=uid=>Object.values(likes).filter(a=>a.includes(uid)).length;
+  const matchCnt=uid=>matches.filter(m=>m.includes(uid)).length;
+  const doConfirm=()=>{
+    if(confirm.type==="user"){onDeleteUser(confirm.id);showToast(`✅ ${confirm.name} removed`);}
+    else{onDeleteAll();showToast("✅ All data reset to seed");}
+    setConfirm(null);
+  };
+  return<div style={{minHeight:"100dvh",display:"flex",flexDirection:"column"}}>
+    <div className="glass" style={{position:"sticky",top:0,zIndex:50,padding:"14px 20px",borderBottom:"1px solid rgba(255,255,255,.06)",display:"flex",alignItems:"center",justifyContent:"space-between"}}>
+      <div style={{display:"flex",alignItems:"center",gap:12}}>
+        <button onClick={onBack} style={{background:"none",border:"none",color:"rgba(240,234,226,.55)",cursor:"pointer",fontSize:18,padding:0,lineHeight:1}}>←</button>
+        <span style={{fontFamily:"'Cormorant Garamond',serif",fontSize:20,fontWeight:700}}>Admin Panel 🛡️</span>
       </div>
-      <div className="au1 glass" style={{borderRadius:22,padding:"22px 26px",maxWidth:340,marginBottom:28,textAlign:"left"}}>
-        <p style={{fontSize:15,lineHeight:1.75,color:"rgba(240,234,226,.72)",marginBottom:16}}>A <strong style={{color:"#F48FB1"}}>safe, anonymous</strong> space to find meaningful connections within your IIM Trichy family — no photos, no awkwardness.</p>
-        <div className="divider"/>
-        {[["💜","Like anonymously — they'll never know unless it's mutual"],["✨","Match only revealed when both people like each other"],["👑","Women always get the first move after a match"],["🔒","IIM Trichy students & alumni only"]].map(([icon,text])=>(
-          <div key={text} style={{display:"flex",alignItems:"flex-start",gap:12,marginBottom:12,fontSize:13.5,color:"rgba(240,234,226,.68)",lineHeight:1.5}}>
-            <span style={{fontSize:18,flexShrink:0,marginTop:1}}>{icon}</span><span>{text}</span>
+      <span style={{background:"rgba(194,24,91,.2)",border:"1px solid rgba(194,24,91,.4)",borderRadius:20,padding:"4px 12px",fontSize:12,color:"#F48FB1",fontWeight:600}}>{allUsers.length} users</span>
+    </div>
+    <div style={{flex:1,overflowY:"auto",padding:"20px",maxWidth:520,margin:"0 auto",width:"100%",paddingBottom:40}}>
+      {/* Stats */}
+      <div className="au" style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:10,marginBottom:22}}>
+        {[{icon:"👥",v:allUsers.length,l:"Users"},{icon:"💜",v:Object.values(likes).flat().length,l:"Likes"},{icon:"💞",v:matches.length,l:"Matches"}].map(({icon,v,l})=>(
+          <div key={l} className="glass" style={{borderRadius:14,padding:"14px 10px",textAlign:"center"}}>
+            <div style={{fontSize:22}}>{icon}</div>
+            <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:28,fontWeight:700,color:"#F48FB1",margin:"2px 0"}}>{v}</div>
+            <div style={{fontSize:11,color:"rgba(240,234,226,.45)"}}>{l}</div>
           </div>
         ))}
       </div>
-      <div className="au2" style={{display:"flex",flexDirection:"column",gap:12,width:"100%",maxWidth:300}}>
-        <button className="btn-p" onClick={()=>onGo("signup")}>Join the Community 🌸</button>
-        <button className="btn-o" onClick={()=>onGo("login")}>Already a member? Sign in</button>
+      {/* Danger zone */}
+      <div className="au1 glass-red" style={{borderRadius:16,padding:"16px 18px",marginBottom:22}}>
+        <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,flexWrap:"wrap"}}>
+          <div style={{minWidth:0}}>
+            <p style={{fontWeight:600,fontSize:14,color:"#EF9A9A",marginBottom:3}}>⚠️ Reset All Data</p>
+            <p style={{fontSize:12.5,color:"rgba(240,234,226,.45)",lineHeight:1.5}}>Deletes ALL users, likes & matches permanently.</p>
+          </div>
+          <button className="btn-warn" onClick={()=>setConfirm({type:"all"})}>Reset All</button>
+        </div>
       </div>
-      <p className="au3" style={{marginTop:20,fontSize:12,color:"rgba(240,234,226,.2)",maxWidth:260,lineHeight:1.6}}>Be kind. Everyone here is your batchmate. Respect is non-negotiable 💙</p>
+      {/* Search */}
+      <div className="au1" style={{marginBottom:12}}><input placeholder="Search by name..." value={search} onChange={e=>setSearch(e.target.value)}/></div>
+      <div className="au1" style={{display:"flex",gap:8,marginBottom:18}}>
+        {[["all","All"],["female","♀ Women"],["male","♂ Men"]].map(([v,l])=><span key={v} className={`tag ${filter===v?"on":""}`} onClick={()=>setFilter(v)}>{l}</span>)}
+      </div>
+      {/* User list */}
+      <div style={{display:"flex",flexDirection:"column",gap:10}}>
+        {visible.length===0&&<div style={{textAlign:"center",padding:"32px 0",color:"rgba(240,234,226,.3)"}}><div style={{fontSize:36,marginBottom:10}}>🔍</div><p>No users found</p></div>}
+        {visible.map((u,i)=>(
+          <div key={u.id} className="admin-card au" style={{animationDelay:`${i*.04}s`}}>
+            <Av user={u} size={44}/>
+            <div style={{flex:1,minWidth:0}}>
+              <div style={{display:"flex",alignItems:"center",gap:6,marginBottom:2,flexWrap:"wrap"}}>
+                <span style={{fontWeight:600,fontSize:14}}>{u.name}</span>
+                <span style={{fontSize:12,color:u.gender==="female"?"#F48FB1":"#90CAF9"}}>{gsym(u.gender)}</span>
+                {u.id.startsWith("s")&&<span style={{fontSize:10,background:"rgba(255,255,255,.08)",borderRadius:4,padding:"1px 6px",color:"rgba(240,234,226,.4)"}}>seed</span>}
+              </div>
+              <p style={{fontSize:11.5,color:"rgba(240,234,226,.38)",marginBottom:4}}>{u.program}</p>
+              <div style={{display:"flex",gap:10,fontSize:11.5,color:"rgba(240,234,226,.4)",flexWrap:"wrap"}}>
+                <span>💜 {likesSent(u.id)} sent</span>
+                <span>💗 {likesGot(u.id)} received</span>
+                <span>💞 {matchCnt(u.id)} matches</span>
+              </div>
+            </div>
+            <button className="btn-danger" onClick={()=>setConfirm({type:"user",id:u.id,name:u.name})}>Delete</button>
+          </div>
+        ))}
+      </div>
     </div>
-  );
+    {toast&&<div className="toast">{toast}</div>}
+    {confirm&&<Confirm
+      msg={confirm.type==="user"?`Permanently remove "${confirm.name}" and all their likes/matches?`:"Delete ALL users, likes and matches? Resets to seed data only. Cannot be undone."}
+      onOk={doConfirm} onNo={()=>setConfirm(null)}
+    />}
+  </div>;
 }
 
-/* ── SIGNUP ── */
+/* LANDING */
+function Landing({onGo}){
+  const [taps,setTaps]=useState(0);
+  const tap=()=>{const n=taps+1;setTaps(n);if(n>=7){setTaps(0);onGo("adminlogin");}};
+  return<div style={{minHeight:"100dvh",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:"32px 24px",textAlign:"center"}}>
+    <div className="au" style={{marginBottom:28}}>
+      <div className="float" onClick={tap} style={{fontSize:64,marginBottom:16,cursor:"default",userSelect:"none"}}>🌸</div>
+      <h1 className="shimmer-text" style={{fontFamily:"'Cormorant Garamond',serif",fontSize:44,fontWeight:700,lineHeight:1.1,marginBottom:8}}>Trichy Connect</h1>
+      <p style={{color:"rgba(240,234,226,.4)",fontSize:12,letterSpacing:2.5,textTransform:"uppercase",fontWeight:600}}>IIM Trichy · Exclusive Community</p>
+    </div>
+    <div className="au1 glass" style={{borderRadius:22,padding:"22px 26px",maxWidth:340,marginBottom:28,textAlign:"left"}}>
+      <p style={{fontSize:15,lineHeight:1.75,color:"rgba(240,234,226,.72)",marginBottom:16}}>A <strong style={{color:"#F48FB1"}}>safe, anonymous</strong> space to find meaningful connections within your IIM Trichy family — no photos, no awkwardness.</p>
+      <div className="divider"/>
+      {[["💜","Like anonymously — they'll never know unless it's mutual"],["✨","Match only revealed when both people like each other"],["👑","Women always get the first move after a match"],["🔒","IIM Trichy students & alumni only"]].map(([icon,text])=>(
+        <div key={text} style={{display:"flex",alignItems:"flex-start",gap:12,marginBottom:12,fontSize:13.5,color:"rgba(240,234,226,.68)",lineHeight:1.5}}>
+          <span style={{fontSize:18,flexShrink:0,marginTop:1}}>{icon}</span><span>{text}</span>
+        </div>
+      ))}
+    </div>
+    <div className="au2" style={{display:"flex",flexDirection:"column",gap:12,width:"100%",maxWidth:300}}>
+      <button className="btn-p" onClick={()=>onGo("signup")}>Join the Community 🌸</button>
+      <button className="btn-o" onClick={()=>onGo("login")}>Already a member? Sign in</button>
+    </div>
+    <p className="au3" style={{marginTop:20,fontSize:12,color:"rgba(240,234,226,.2)",maxWidth:260,lineHeight:1.6}}>Be kind. Everyone here is your batchmate. Respect is non-negotiable 💙</p>
+  </div>;
+}
+
+/* SIGNUP */
 function Signup({onDone,existingNames}){
-  const [step,setStep]=useState(1);
-  const [f,setF]=useState({name:"",gender:"",program:"",age:"",bio:"",interests:[]});
-  const [err,setErr]=useState("");
+  const [step,setStep]=useState(1);const [f,setF]=useState({name:"",gender:"",program:"",age:"",bio:"",interests:[]});const [err,setErr]=useState("");
   const set=(k,v)=>setF(p=>({...p,[k]:v}));
-  const toggle=i=>{const c=f.interests;if(c.includes(i))set("interests",c.filter(x=>x!==i));else if(c.length<5)set("interests",[...c,i]);};
+  const toggle=i=>{const c=f.interests;c.includes(i)?set("interests",c.filter(x=>x!==i)):c.length<5&&set("interests",[...c,i]);};
   const next=()=>{
     if(!f.name.trim())return setErr("Please enter your name");
     if(existingNames.includes(f.name.trim().toLowerCase()))return setErr("Name already registered!");
@@ -158,72 +256,58 @@ function Signup({onDone,existingNames}){
     if(f.interests.length<2)return setErr("Pick at least 2 interests");
     onDone({id:"u_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),name:f.name.trim(),gender:f.gender,program:f.program,age:f.age?parseInt(f.age):null,bio:f.bio.trim(),interests:f.interests});
   };
-  return(
-    <div style={{minHeight:"100dvh",display:"flex",flexDirection:"column",padding:"52px 24px 32px",maxWidth:440,margin:"0 auto"}}>
-      <div className="au" style={{marginBottom:28}}>
-        <div style={{display:"flex",gap:8,marginBottom:24}}>
-          {[1,2].map(n=><div key={n} className="progress-bar" style={{background:n<=step?"linear-gradient(90deg,#C2185B,#8B3A6B)":"rgba(255,255,255,.1)"}}/>)}
-        </div>
-        <h2 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:30,fontWeight:700,marginBottom:4}}>{step===1?"Welcome! Tell us about you 👋":"Make it interesting ✨"}</h2>
-        <p style={{fontSize:13.5,color:"rgba(240,234,226,.45)"}}>{step===1?"Your details stay within the community":"This is your first impression"}</p>
-      </div>
-      {step===1&&<div className="au" style={{display:"flex",flexDirection:"column",gap:18,flex:1}}>
-        <div><label className="lbl">Full Name</label><input placeholder="e.g. Arjun Patel" value={f.name} onChange={e=>set("name",e.target.value)}/></div>
-        <div>
-          <label className="lbl">I am a...</label>
-          <div style={{display:"flex",gap:8}}>
-            {[["female","♀ Woman"],["male","♂ Man"],["non-binary","⚧ Non-binary"]].map(([v,l])=>(
-              <button key={v} className={`tag ${f.gender===v?"on":""}`} onClick={()=>set("gender",v)} style={{flex:1,textAlign:"center",padding:"10px 4px",fontSize:12,border:"none"}}>{l}</button>
-            ))}
-          </div>
-        </div>
-        <div><label className="lbl">Program</label><select value={f.program} onChange={e=>set("program",e.target.value)}><option value="">Select your program</option>{PROGRAMS.map(p=><option key={p} value={p}>{p}</option>)}</select></div>
-        <div><label className="lbl">Age (optional)</label><input type="number" placeholder="23" value={f.age} onChange={e=>set("age",e.target.value)} min={18} max={40}/></div>
-      </div>}
-      {step===2&&<div className="au" style={{display:"flex",flexDirection:"column",gap:18,flex:1}}>
-        <div>
-          <label className="lbl">Short Bio <span style={{color:"rgba(240,234,226,.3)",fontWeight:400,textTransform:"none",letterSpacing:0}}>(max 140 chars)</span></label>
-          <textarea placeholder="Something fun, honest, or mysterious about you..." value={f.bio} onChange={e=>set("bio",e.target.value.slice(0,140))} rows={3} style={{resize:"none"}}/>
-          <div style={{textAlign:"right",fontSize:12,color:"rgba(240,234,226,.3)",marginTop:5}}>{f.bio.length}/140</div>
-        </div>
-        <div>
-          <label className="lbl">Interests <span style={{color:"rgba(240,234,226,.3)",fontWeight:400,textTransform:"none",letterSpacing:0}}>(pick 2–5)</span></label>
-          <div style={{display:"flex",flexWrap:"wrap",gap:8}}>{INTERESTS.map(i=><span key={i} className={`tag ${f.interests.includes(i)?"on":""}`} onClick={()=>toggle(i)}>{i}</span>)}</div>
-        </div>
-      </div>}
-      {err&&<p className="err">{err}</p>}
-      <div style={{marginTop:24,display:"flex",gap:12}}>
-        {step===1?<button className="btn-p" onClick={next}>Continue →</button>:<><button className="btn-o" onClick={()=>{setStep(1);setErr("");}} style={{maxWidth:120}}>← Back</button><button className="btn-p" onClick={submit}>Join Now 🌸</button></>}
-      </div>
+  return<div style={{minHeight:"100dvh",display:"flex",flexDirection:"column",padding:"52px 24px 32px",maxWidth:440,margin:"0 auto"}}>
+    <div className="au" style={{marginBottom:28}}>
+      <div style={{display:"flex",gap:8,marginBottom:24}}>{[1,2].map(n=><div key={n} className="progress-bar" style={{background:n<=step?"linear-gradient(90deg,#C2185B,#8B3A6B)":"rgba(255,255,255,.1)"}}/>)}</div>
+      <h2 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:30,fontWeight:700,marginBottom:4}}>{step===1?"Welcome! Tell us about you 👋":"Make it interesting ✨"}</h2>
+      <p style={{fontSize:13.5,color:"rgba(240,234,226,.45)"}}>{step===1?"Your details stay within the community":"This is your first impression"}</p>
     </div>
-  );
+    {step===1&&<div className="au" style={{display:"flex",flexDirection:"column",gap:18,flex:1}}>
+      <div><label className="lbl">Full Name</label><input placeholder="e.g. Arjun Patel" value={f.name} onChange={e=>set("name",e.target.value)}/></div>
+      <div><label className="lbl">I am a...</label>
+        <div style={{display:"flex",gap:8}}>{[["female","♀ Woman"],["male","♂ Man"],["non-binary","⚧ Non-binary"]].map(([v,l])=><button key={v} className={`tag ${f.gender===v?"on":""}`} onClick={()=>set("gender",v)} style={{flex:1,textAlign:"center",padding:"10px 4px",fontSize:12,border:"none"}}>{l}</button>)}</div>
+      </div>
+      <div><label className="lbl">Program</label><select value={f.program} onChange={e=>set("program",e.target.value)}><option value="">Select your program</option>{PROGRAMS.map(p=><option key={p} value={p}>{p}</option>)}</select></div>
+      <div><label className="lbl">Age (optional)</label><input type="number" placeholder="23" value={f.age} onChange={e=>set("age",e.target.value)} min={18} max={40}/></div>
+    </div>}
+    {step===2&&<div className="au" style={{display:"flex",flexDirection:"column",gap:18,flex:1}}>
+      <div>
+        <label className="lbl">Short Bio <span style={{color:"rgba(240,234,226,.3)",fontWeight:400,textTransform:"none",letterSpacing:0}}>(max 140 chars)</span></label>
+        <textarea placeholder="Something fun, honest, or mysterious about you..." value={f.bio} onChange={e=>set("bio",e.target.value.slice(0,140))} rows={3} style={{resize:"none"}}/>
+        <div style={{textAlign:"right",fontSize:12,color:"rgba(240,234,226,.3)",marginTop:5}}>{f.bio.length}/140</div>
+      </div>
+      <div><label className="lbl">Interests <span style={{color:"rgba(240,234,226,.3)",fontWeight:400,textTransform:"none",letterSpacing:0}}>(pick 2–5)</span></label>
+        <div style={{display:"flex",flexWrap:"wrap",gap:8}}>{INTERESTS.map(i=><span key={i} className={`tag ${f.interests.includes(i)?"on":""}`} onClick={()=>toggle(i)}>{i}</span>)}</div>
+      </div>
+    </div>}
+    {err&&<p className="err">{err}</p>}
+    <div style={{marginTop:24,display:"flex",gap:12}}>
+      {step===1?<button className="btn-p" onClick={next}>Continue →</button>:<><button className="btn-o" onClick={()=>{setStep(1);setErr("");}} style={{maxWidth:120}}>← Back</button><button className="btn-p" onClick={submit}>Join Now 🌸</button></>}
+    </div>
+  </div>;
 }
 
-/* ── LOGIN ── */
+/* LOGIN */
 function Login({onDone,allUsers,onBack}){
   const [name,setName]=useState("");const [err,setErr]=useState("");
-  const go=()=>{const u=allUsers.find(u=>u.name.toLowerCase().trim()===name.toLowerCase().trim());if(!u)return setErr("Name not found — please sign up first!");onDone(u);};
-  return(
-    <div style={{minHeight:"100dvh",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:"32px 24px"}}>
-      <div className="au" style={{width:"100%",maxWidth:360}}>
-        <div className="float" style={{fontSize:44,marginBottom:20,textAlign:"center"}}>💫</div>
-        <h2 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:32,fontWeight:700,marginBottom:6}}>Welcome back!</h2>
-        <p style={{color:"rgba(240,234,226,.45)",fontSize:14,marginBottom:28}}>Enter your name to sign in</p>
-        <label className="lbl">Your Full Name</label>
-        <input placeholder="Exactly as you registered" value={name} onChange={e=>setName(e.target.value)} onKeyDown={e=>e.key==="Enter"&&go()} autoFocus/>
-        {err&&<p className="err">{err}</p>}
-        <button className="btn-p" onClick={go} style={{marginTop:16}}>Sign In →</button>
-        <button className="btn-o" onClick={onBack} style={{marginTop:12}}>← Back</button>
-      </div>
+  const go=()=>{const u=allUsers.find(u=>u.name.toLowerCase().trim()===name.toLowerCase().trim());u?onDone(u):setErr("Name not found — please sign up first!");};
+  return<div style={{minHeight:"100dvh",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:"32px 24px"}}>
+    <div className="au" style={{width:"100%",maxWidth:360}}>
+      <div className="float" style={{fontSize:44,marginBottom:20,textAlign:"center"}}>💫</div>
+      <h2 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:32,fontWeight:700,marginBottom:6}}>Welcome back!</h2>
+      <p style={{color:"rgba(240,234,226,.45)",fontSize:14,marginBottom:28}}>Enter your name to sign in</p>
+      <label className="lbl">Your Full Name</label>
+      <input placeholder="Exactly as you registered" value={name} onChange={e=>setName(e.target.value)} onKeyDown={e=>e.key==="Enter"&&go()} autoFocus/>
+      {err&&<p className="err">{err}</p>}
+      <button className="btn-p" onClick={go} style={{marginTop:16}}>Sign In →</button>
+      <button className="btn-o" onClick={onBack} style={{marginTop:12}}>← Back</button>
     </div>
-  );
+  </div>;
 }
 
-/* ── BROWSE TAB ── */
+/* BROWSE */
 function BrowseTab({me,allUsers,likes,onLike}){
-  const [filter,setFilter]=useState("all");
-  const [search,setSearch]=useState("");
-  const [selected,setSelected]=useState(null);
+  const [filter,setFilter]=useState("all");const [search,setSearch]=useState("");const [sel,setSel]=useState(null);
   const others=allUsers.filter(u=>u.id!==me.id);
   const visible=others.filter(u=>{
     if(filter==="female"&&u.gender!=="female")return false;
@@ -231,197 +315,126 @@ function BrowseTab({me,allUsers,likes,onLike}){
     if(search&&!u.name.toLowerCase().includes(search.toLowerCase()))return false;
     return true;
   });
-  if(selected){
-    const isLiked=(likes[me.id]||[]).includes(selected.id);
-    return(
-      <div className="slide" style={{padding:"20px",maxWidth:480,margin:"0 auto"}}>
-        <button onClick={()=>setSelected(null)} style={{background:"none",border:"none",color:"rgba(240,234,226,.55)",cursor:"pointer",fontSize:14,marginBottom:20,display:"flex",alignItems:"center",gap:6,padding:0}}>← Back to community</button>
-        <div className="glass" style={{borderRadius:24,padding:28}}>
-          <div style={{textAlign:"center",marginBottom:24}}>
-            <Av user={selected} size={88}/>
-            <h2 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:28,fontWeight:700,marginTop:16,marginBottom:4}}>{selected.name}</h2>
-            <p style={{color:"rgba(240,234,226,.45)",fontSize:13.5}}>{gsym(selected.gender)} · {selected.program}{selected.age?` · ${selected.age} yrs`:""}</p>
-          </div>
-          <div className="glass" style={{borderRadius:16,padding:"14px 18px",marginBottom:18}}>
-            <p style={{fontStyle:"italic",color:"rgba(240,234,226,.82)",lineHeight:1.7,fontSize:15}}>"{selected.bio}"</p>
-          </div>
-          <div style={{marginBottom:24}}>
-            <label className="lbl" style={{marginBottom:10}}>Interests</label>
-            <div style={{display:"flex",flexWrap:"wrap",gap:8}}>{selected.interests.map(i=><span key={i} className="tag">{i}</span>)}</div>
-          </div>
-          <button className="btn-p" onClick={()=>{if(!isLiked){onLike(selected.id);setSelected(null);}}} disabled={isLiked} style={{fontSize:16,padding:"16px",background:isLiked?"rgba(255,255,255,.07)":undefined}}>
-            {isLiked?"💜 You've already shown interest":"💜 Show Interest (Anonymous)"}
-          </button>
-          {!isLiked&&<p style={{textAlign:"center",fontSize:12,color:"rgba(240,234,226,.3)",marginTop:10}}>They won't know unless they like you back ✨</p>}
+  if(sel){
+    const liked=(likes[me.id]||[]).includes(sel.id);
+    return<div className="slide" style={{padding:"20px",maxWidth:480,margin:"0 auto"}}>
+      <button onClick={()=>setSel(null)} style={{background:"none",border:"none",color:"rgba(240,234,226,.55)",cursor:"pointer",fontSize:14,marginBottom:20,display:"flex",alignItems:"center",gap:6,padding:0}}>← Back to community</button>
+      <div className="glass" style={{borderRadius:24,padding:28}}>
+        <div style={{textAlign:"center",marginBottom:24}}>
+          <Av user={sel} size={88}/>
+          <h2 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:28,fontWeight:700,marginTop:16,marginBottom:4}}>{sel.name}</h2>
+          <p style={{color:"rgba(240,234,226,.45)",fontSize:13.5}}>{gsym(sel.gender)} · {sel.program}{sel.age?` · ${sel.age} yrs`:""}</p>
         </div>
+        <div className="glass" style={{borderRadius:16,padding:"14px 18px",marginBottom:18}}><p style={{fontStyle:"italic",color:"rgba(240,234,226,.82)",lineHeight:1.7,fontSize:15}}>"{sel.bio}"</p></div>
+        <div style={{marginBottom:24}}><label className="lbl" style={{marginBottom:10}}>Interests</label><div style={{display:"flex",flexWrap:"wrap",gap:8}}>{sel.interests.map(i=><span key={i} className="tag">{i}</span>)}</div></div>
+        <button className="btn-p" onClick={()=>{if(!liked){onLike(sel.id);setSel(null);}}} disabled={liked} style={{fontSize:16,padding:"16px",background:liked?"rgba(255,255,255,.07)":undefined}}>
+          {liked?"💜 You've already shown interest":"💜 Show Interest (Anonymous)"}
+        </button>
+        {!liked&&<p style={{textAlign:"center",fontSize:12,color:"rgba(240,234,226,.3)",marginTop:10}}>They won't know unless they like you back ✨</p>}
       </div>
-    );
+    </div>;
   }
-  return(
-    <div style={{padding:"20px",maxWidth:480,margin:"0 auto"}}>
-      <div className="au" style={{marginBottom:18}}>
-        <h2 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:26,fontWeight:700,marginBottom:3}}>Community 🌸</h2>
-        <p style={{fontSize:13,color:"rgba(240,234,226,.38)"}}>{others.length} members · IIM Trichy</p>
-      </div>
-      <div className="au1" style={{marginBottom:14}}><input placeholder="Search by name..." value={search} onChange={e=>setSearch(e.target.value)}/></div>
-      <div className="au1" style={{display:"flex",gap:8,marginBottom:20}}>
-        {[["all","All 🌟"],["female","♀ Women"],["male","♂ Men"]].map(([v,l])=><span key={v} className={`tag ${filter===v?"on":""}`} onClick={()=>setFilter(v)}>{l}</span>)}
-      </div>
-      <div style={{display:"flex",flexDirection:"column",gap:12}}>
-        {visible.length===0&&<div style={{textAlign:"center",padding:"40px 0",color:"rgba(240,234,226,.3)"}}><div style={{fontSize:40,marginBottom:12}}>🔍</div><p>No members found</p></div>}
-        {visible.map((u,i)=>{
-          const isLiked=(likes[me.id]||[]).includes(u.id);
-          return(
-            <div key={u.id} className="card au" style={{animationDelay:`${i*.05}s`}} onClick={()=>setSelected(u)}>
-              <div style={{display:"flex",alignItems:"center",gap:14}}>
-                <Av user={u} size={50}/>
-                <div style={{flex:1,minWidth:0}}>
-                  <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:3}}>
-                    <span style={{fontWeight:600,fontSize:15}}>{u.name}</span>
-                    <span style={{fontSize:13,color:u.gender==="female"?"#F48FB1":u.gender==="male"?"#90CAF9":"#CE93D8"}}>{gsym(u.gender)}</span>
-                  </div>
-                  <p style={{fontSize:12,color:"rgba(240,234,226,.4)",marginBottom:5}}>{u.program}</p>
-                  <p style={{fontSize:13,color:"rgba(240,234,226,.62)",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{u.bio}</p>
-                </div>
-                <button className={`heart-btn ${isLiked?"liked":""}`} onClick={e=>{e.stopPropagation();if(!isLiked)onLike(u.id);}} title={isLiked?"Interest shown":"Show interest"}>{isLiked?"💜":"🤍"}</button>
-              </div>
-              {u.interests.length>0&&<div style={{marginTop:12,display:"flex",flexWrap:"wrap",gap:6}}>{u.interests.slice(0,4).map(i=><span key={i} className="tag" style={{fontSize:11,padding:"3px 10px"}}>{i}</span>)}{u.interests.length>4&&<span className="tag" style={{fontSize:11,padding:"3px 10px"}}>+{u.interests.length-4}</span>}</div>}
+  return<div style={{padding:"20px",maxWidth:480,margin:"0 auto"}}>
+    <div className="au" style={{marginBottom:18}}><h2 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:26,fontWeight:700,marginBottom:3}}>Community 🌸</h2><p style={{fontSize:13,color:"rgba(240,234,226,.38)"}}>{others.length} members · IIM Trichy</p></div>
+    <div className="au1" style={{marginBottom:14}}><input placeholder="Search by name..." value={search} onChange={e=>setSearch(e.target.value)}/></div>
+    <div className="au1" style={{display:"flex",gap:8,marginBottom:20}}>{[["all","All 🌟"],["female","♀ Women"],["male","♂ Men"]].map(([v,l])=><span key={v} className={`tag ${filter===v?"on":""}`} onClick={()=>setFilter(v)}>{l}</span>)}</div>
+    <div style={{display:"flex",flexDirection:"column",gap:12}}>
+      {visible.length===0&&<div style={{textAlign:"center",padding:"40px 0",color:"rgba(240,234,226,.3)"}}><div style={{fontSize:40,marginBottom:12}}>🔍</div><p>No members found</p></div>}
+      {visible.map((u,i)=>{
+        const liked=(likes[me.id]||[]).includes(u.id);
+        return<div key={u.id} className="card au" style={{animationDelay:`${i*.05}s`}} onClick={()=>setSel(u)}>
+          <div style={{display:"flex",alignItems:"center",gap:14}}>
+            <Av user={u} size={50}/>
+            <div style={{flex:1,minWidth:0}}>
+              <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:3}}><span style={{fontWeight:600,fontSize:15}}>{u.name}</span><span style={{fontSize:13,color:u.gender==="female"?"#F48FB1":u.gender==="male"?"#90CAF9":"#CE93D8"}}>{gsym(u.gender)}</span></div>
+              <p style={{fontSize:12,color:"rgba(240,234,226,.4)",marginBottom:5}}>{u.program}</p>
+              <p style={{fontSize:13,color:"rgba(240,234,226,.62)",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{u.bio}</p>
             </div>
-          );
+            <button className={`heart-btn ${liked?"liked":""}`} onClick={e=>{e.stopPropagation();if(!liked)onLike(u.id);}}>{liked?"💜":"🤍"}</button>
+          </div>
+          {u.interests.length>0&&<div style={{marginTop:12,display:"flex",flexWrap:"wrap",gap:6}}>{u.interests.slice(0,4).map(i=><span key={i} className="tag" style={{fontSize:11,padding:"3px 10px"}}>{i}</span>)}{u.interests.length>4&&<span className="tag" style={{fontSize:11,padding:"3px 10px"}}>+{u.interests.length-4}</span>}</div>}
+        </div>;
+      })}
+    </div>
+  </div>;
+}
+
+/* MATCHES */
+function MatchesTab({me,allUsers,likes,matches}){
+  const mine=matches.filter(m=>m.includes(me.id));
+  const other=pair=>allUsers.find(u=>u.id===pair.find(id=>id!==me.id));
+  return<div style={{padding:"20px",maxWidth:480,margin:"0 auto"}}>
+    <div className="au" style={{marginBottom:20}}><h2 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:26,fontWeight:700,marginBottom:3}}>Matches 💞</h2><p style={{fontSize:13,color:"rgba(240,234,226,.38)"}}>Your mutual connections</p></div>
+    <div className="au1" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12,marginBottom:24}}>
+      {[{icon:"💜",v:(likes[me.id]||[]).length,l:"Shown Interest",s:"Anonymous"},{icon:"💞",v:mine.length,l:"Matches",s:"Mutual!"}].map(({icon,v,l,s})=>(
+        <div key={l} className="glass" style={{borderRadius:16,padding:16,textAlign:"center"}}>
+          <div style={{fontSize:26}}>{icon}</div>
+          <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:36,fontWeight:700,color:"#F48FB1",lineHeight:1.1,margin:"4px 0"}}>{v}</div>
+          <div style={{fontSize:12,color:"rgba(240,234,226,.5)"}}>{l}</div>
+          <div style={{fontSize:11,color:"rgba(240,234,226,.28)",marginTop:2}}>{s}</div>
+        </div>
+      ))}
+    </div>
+    {mine.length===0?<div className="au2 glass" style={{borderRadius:20,padding:"32px 24px",textAlign:"center"}}><div style={{fontSize:52,marginBottom:16}}>🌱</div><h3 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:22,fontWeight:700,marginBottom:8}}>No matches yet</h3><p style={{color:"rgba(240,234,226,.48)",fontSize:14,lineHeight:1.7}}>Keep showing interest!<br/>Matches happen when it's truly mutual 💙</p></div>:(
+      <div style={{display:"flex",flexDirection:"column",gap:12}}>
+        {mine.map((pair,i)=>{
+          const o=other(pair);if(!o)return null;
+          const fem=[me,o].find(u=>u.gender==="female");const iF=me.gender==="female";
+          return<div key={i} className="match-card au" style={{animationDelay:`${i*.08}s`}}>
+            <div style={{display:"flex",alignItems:"center",gap:14}}>
+              <Av user={o} size={56}/>
+              <div style={{flex:1}}>
+                <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:4}}><span style={{fontWeight:600,fontSize:15}}>{o.name}</span><span style={{fontSize:20}}>💞</span></div>
+                <p style={{fontSize:12,color:"rgba(240,234,226,.42)",marginBottom:8}}>{o.program}</p>
+                {fem?<div style={{background:iF?"rgba(255,215,0,.12)":"rgba(194,24,91,.1)",borderRadius:10,padding:"7px 12px",fontSize:12.5,lineHeight:1.5}}>
+                  {iF?<span>👑 <strong style={{color:"#FFD54F"}}>Your move!</strong> Reach out to {o.name} whenever you're ready.</span>:<span>🌸 Waiting for <strong style={{color:"#F48FB1"}}>{o.name}</strong> to initiate 💙</span>}
+                </div>:<div style={{background:"rgba(144,202,249,.1)",borderRadius:10,padding:"7px 12px",fontSize:12.5}}>🤝 Either of you can reach out!</div>}
+              </div>
+            </div>
+          </div>;
         })}
       </div>
-    </div>
-  );
+    )}
+    <div className="au3 glass" style={{borderRadius:16,padding:"14px 18px",marginTop:24,textAlign:"center"}}><p style={{fontSize:13,color:"rgba(240,234,226,.48)",lineHeight:1.7}}>🔒 <strong style={{color:"rgba(240,234,226,.75)"}}>Fully Anonymous</strong><br/>Your interest is never revealed unless it's mutual ✨</p></div>
+  </div>;
 }
 
-/* ── MATCHES TAB ── */
-function MatchesTab({me,allUsers,likes,matches}){
-  const myMatches=matches.filter(m=>m.includes(me.id));
-  const getOther=pair=>allUsers.find(u=>u.id===pair.find(id=>id!==me.id));
-  return(
-    <div style={{padding:"20px",maxWidth:480,margin:"0 auto"}}>
-      <div className="au" style={{marginBottom:20}}>
-        <h2 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:26,fontWeight:700,marginBottom:3}}>Matches 💞</h2>
-        <p style={{fontSize:13,color:"rgba(240,234,226,.38)"}}>Your mutual connections</p>
-      </div>
-      <div className="au1" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12,marginBottom:24}}>
-        {[{icon:"💜",val:(likes[me.id]||[]).length,label:"Shown Interest",sub:"Anonymous"},{icon:"💞",val:myMatches.length,label:"Matches",sub:"Mutual!"}].map(({icon,val,label,sub})=>(
-          <div key={label} className="glass" style={{borderRadius:16,padding:16,textAlign:"center"}}>
-            <div style={{fontSize:26}}>{icon}</div>
-            <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:36,fontWeight:700,color:"#F48FB1",lineHeight:1.1,margin:"4px 0"}}>{val}</div>
-            <div style={{fontSize:12,color:"rgba(240,234,226,.5)"}}>{label}</div>
-            <div style={{fontSize:11,color:"rgba(240,234,226,.28)",marginTop:2}}>{sub}</div>
-          </div>
-        ))}
-      </div>
-      {myMatches.length===0?(
-        <div className="au2 glass" style={{borderRadius:20,padding:"32px 24px",textAlign:"center"}}>
-          <div style={{fontSize:52,marginBottom:16}}>🌱</div>
-          <h3 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:22,fontWeight:700,marginBottom:8}}>No matches yet</h3>
-          <p style={{color:"rgba(240,234,226,.48)",fontSize:14,lineHeight:1.7}}>Keep showing interest!<br/>Matches happen when it's truly mutual 💙</p>
-        </div>
-      ):(
-        <div style={{display:"flex",flexDirection:"column",gap:12}}>
-          {myMatches.map((pair,i)=>{
-            const other=getOther(pair);if(!other)return null;
-            const femaleUser=[me,other].find(u=>u.gender==="female");
-            const iAmFemale=me.gender==="female";
-            return(
-              <div key={i} className="match-card au" style={{animationDelay:`${i*.08}s`}}>
-                <div style={{display:"flex",alignItems:"center",gap:14}}>
-                  <Av user={other} size={56}/>
-                  <div style={{flex:1}}>
-                    <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:4}}>
-                      <span style={{fontWeight:600,fontSize:15}}>{other.name}</span>
-                      <span style={{fontSize:20}}>💞</span>
-                    </div>
-                    <p style={{fontSize:12,color:"rgba(240,234,226,.42)",marginBottom:8}}>{other.program}</p>
-                    {femaleUser?(
-                      <div style={{background:iAmFemale?"rgba(255,215,0,.12)":"rgba(194,24,91,.1)",borderRadius:10,padding:"7px 12px",fontSize:12.5,lineHeight:1.5}}>
-                        {iAmFemale?<span>👑 <strong style={{color:"#FFD54F"}}>Your move!</strong> Reach out to {other.name} whenever you're ready.</span>:<span>🌸 Waiting for <strong style={{color:"#F48FB1"}}>{other.name}</strong> to initiate. Be patient 💙</span>}
-                      </div>
-                    ):(
-                      <div style={{background:"rgba(144,202,249,.1)",borderRadius:10,padding:"7px 12px",fontSize:12.5}}>🤝 Either of you can make the first move!</div>
-                    )}
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
-      <div className="au3 glass" style={{borderRadius:16,padding:"14px 18px",marginTop:24,textAlign:"center"}}>
-        <p style={{fontSize:13,color:"rgba(240,234,226,.48)",lineHeight:1.7}}>🔒 <strong style={{color:"rgba(240,234,226,.75)"}}>Fully Anonymous</strong><br/>Your interest is never revealed unless it's mutual ✨</p>
-      </div>
-    </div>
-  );
-}
-
-/* ── PROFILE TAB ── */
+/* PROFILE */
 function ProfileTab({me,allUsers,likes,onSignOut}){
-  return(
-    <div style={{padding:"20px",maxWidth:480,margin:"0 auto"}}>
-      <div className="au" style={{textAlign:"center",marginBottom:28}}>
-        <Av user={me} size={84}/>
-        <h2 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:28,fontWeight:700,marginTop:16,marginBottom:4}}>{me.name}</h2>
-        <p style={{color:"rgba(240,234,226,.45)",fontSize:13.5}}>{gsym(me.gender)} · {me.program}{me.age?` · ${me.age} yrs`:""}</p>
-      </div>
-      <div className="au1 glass" style={{borderRadius:20,padding:"18px 20px",marginBottom:14}}>
-        <label className="lbl" style={{marginBottom:8}}>Bio</label>
-        <p style={{fontSize:15,lineHeight:1.7,fontStyle:"italic",color:"rgba(240,234,226,.8)"}}>"{me.bio}"</p>
-      </div>
-      <div className="au1 glass" style={{borderRadius:20,padding:"18px 20px",marginBottom:14}}>
-        <label className="lbl" style={{marginBottom:10}}>Interests</label>
-        <div style={{display:"flex",flexWrap:"wrap",gap:8}}>{me.interests.map(i=><span key={i} className="tag on">{i}</span>)}</div>
-      </div>
-      <div className="au2" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12,marginBottom:20}}>
-        {[{icon:"💜",val:(likes[me.id]||[]).length,label:"Interest shown"},{icon:"👥",val:allUsers.length-1,label:"Community size"}].map(({icon,val,label})=>(
-          <div key={label} className="glass" style={{borderRadius:16,padding:16,textAlign:"center"}}>
-            <div style={{fontSize:24}}>{icon}</div>
-            <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:32,fontWeight:700,color:"#F48FB1",margin:"4px 0"}}>{val}</div>
-            <div style={{fontSize:12,color:"rgba(240,234,226,.45)"}}>{label}</div>
-          </div>
-        ))}
-      </div>
-      {me.gender==="female"&&<div className="au2 glass-rose" style={{borderRadius:16,padding:"14px 18px",marginBottom:20,textAlign:"center"}}>
-        <p style={{fontSize:14,lineHeight:1.65}}>👑 <strong style={{color:"#FFD54F"}}>Queen's Privilege</strong><br/><span style={{color:"rgba(240,234,226,.62)",fontSize:13}}>After every match, you hold the power to initiate 💪</span></p>
-      </div>}
-      <div className="au3" style={{textAlign:"center",paddingBottom:8}}>
-        <button className="btn-o" onClick={onSignOut} style={{width:"auto",padding:"12px 36px",fontSize:13}}>Sign Out</button>
-      </div>
-      <p style={{textAlign:"center",fontSize:11.5,color:"rgba(240,234,226,.2)",marginTop:16,lineHeight:1.6}}>Trichy Connect v1.0 · Made with 💜 for IIM Trichy</p>
+  return<div style={{padding:"20px",maxWidth:480,margin:"0 auto"}}>
+    <div className="au" style={{textAlign:"center",marginBottom:28}}>
+      <Av user={me} size={84}/>
+      <h2 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:28,fontWeight:700,marginTop:16,marginBottom:4}}>{me.name}</h2>
+      <p style={{color:"rgba(240,234,226,.45)",fontSize:13.5}}>{gsym(me.gender)} · {me.program}{me.age?` · ${me.age} yrs`:""}</p>
     </div>
-  );
+    <div className="au1 glass" style={{borderRadius:20,padding:"18px 20px",marginBottom:14}}><label className="lbl" style={{marginBottom:8}}>Bio</label><p style={{fontSize:15,lineHeight:1.7,fontStyle:"italic",color:"rgba(240,234,226,.8)"}}>"{me.bio}"</p></div>
+    <div className="au1 glass" style={{borderRadius:20,padding:"18px 20px",marginBottom:14}}><label className="lbl" style={{marginBottom:10}}>Interests</label><div style={{display:"flex",flexWrap:"wrap",gap:8}}>{me.interests.map(i=><span key={i} className="tag on">{i}</span>)}</div></div>
+    <div className="au2" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12,marginBottom:20}}>
+      {[{icon:"💜",v:(likes[me.id]||[]).length,l:"Interest shown"},{icon:"👥",v:allUsers.length-1,l:"Community size"}].map(({icon,v,l})=>(
+        <div key={l} className="glass" style={{borderRadius:16,padding:16,textAlign:"center"}}><div style={{fontSize:24}}>{icon}</div><div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:32,fontWeight:700,color:"#F48FB1",margin:"4px 0"}}>{v}</div><div style={{fontSize:12,color:"rgba(240,234,226,.45)"}}>{l}</div></div>
+      ))}
+    </div>
+    {me.gender==="female"&&<div className="au2 glass-rose" style={{borderRadius:16,padding:"14px 18px",marginBottom:20,textAlign:"center"}}><p style={{fontSize:14,lineHeight:1.65}}>👑 <strong style={{color:"#FFD54F"}}>Queen's Privilege</strong><br/><span style={{color:"rgba(240,234,226,.62)",fontSize:13}}>After every match, you hold the power to initiate 💪</span></p></div>}
+    <div className="au3" style={{textAlign:"center",paddingBottom:8}}><button className="btn-o" onClick={onSignOut} style={{width:"auto",padding:"12px 36px",fontSize:13}}>Sign Out</button></div>
+    <p style={{textAlign:"center",fontSize:11.5,color:"rgba(240,234,226,.2)",marginTop:16,lineHeight:1.6}}>Trichy Connect v1.0 · Made with 💜 for IIM Trichy</p>
+  </div>;
 }
 
-/* ── MATCH MODAL ── */
+/* MATCH MODAL */
 function MatchModal({other,me,onClose}){
-  return(
-    <div style={{position:"fixed",inset:0,zIndex:200,display:"flex",alignItems:"center",justifyContent:"center",background:"rgba(0,0,0,.88)",backdropFilter:"blur(12px)",padding:24}}>
-      <div className="match-anim glass-rose" style={{borderRadius:28,padding:"36px 28px",maxWidth:340,width:"100%",textAlign:"center"}}>
-        <div className="float" style={{fontSize:60,marginBottom:10}}>💞</div>
-        <h2 className="shimmer-text" style={{fontFamily:"'Cormorant Garamond',serif",fontSize:36,fontWeight:700,marginBottom:8}}>It's a Match!</h2>
-        <p style={{color:"rgba(240,234,226,.6)",fontSize:14.5,marginBottom:24,lineHeight:1.6}}>You and <strong style={{color:"#F48FB1"}}>{other.name}</strong><br/>are mutually interested 🎉</p>
-        <div style={{display:"flex",justifyContent:"center",marginBottom:24}}>
-          <div style={{zIndex:2}}><Av user={me} size={68}/></div>
-          <div style={{marginLeft:-14,zIndex:1}}><Av user={other} size={68}/></div>
-        </div>
-        {me.gender==="female"?(
-          <div className="glass" style={{borderRadius:16,padding:16,marginBottom:20}}>
-            <p style={{fontSize:14,lineHeight:1.65}}>👑 <strong style={{color:"#FFD54F"}}>Your move, queen!</strong><br/><span style={{color:"rgba(240,234,226,.62)",fontSize:13}}>Reach out to {other.name} whenever you're ready!</span></p>
-          </div>
-        ):(
-          <div className="glass" style={{borderRadius:16,padding:16,marginBottom:20}}>
-            <p style={{fontSize:14,lineHeight:1.65}}>🌸 <strong style={{color:"#F48FB1"}}>{other.name}</strong> will reach out first.<br/><span style={{color:"rgba(240,234,226,.62)",fontSize:13}}>Be patient and respectful 💙</span></p>
-          </div>
-        )}
-        <button className="btn-p" onClick={onClose} style={{fontSize:16,padding:"15px"}}>Woohoo! 🎊</button>
-      </div>
+  return<div style={{position:"fixed",inset:0,zIndex:200,display:"flex",alignItems:"center",justifyContent:"center",background:"rgba(0,0,0,.88)",backdropFilter:"blur(12px)",padding:24}}>
+    <div className="match-anim glass-rose" style={{borderRadius:28,padding:"36px 28px",maxWidth:340,width:"100%",textAlign:"center"}}>
+      <div className="float" style={{fontSize:60,marginBottom:10}}>💞</div>
+      <h2 className="shimmer-text" style={{fontFamily:"'Cormorant Garamond',serif",fontSize:36,fontWeight:700,marginBottom:8}}>It's a Match!</h2>
+      <p style={{color:"rgba(240,234,226,.6)",fontSize:14.5,marginBottom:24,lineHeight:1.6}}>You and <strong style={{color:"#F48FB1"}}>{other.name}</strong><br/>are mutually interested 🎉</p>
+      <div style={{display:"flex",justifyContent:"center",marginBottom:24}}><div style={{zIndex:2}}><Av user={me} size={68}/></div><div style={{marginLeft:-14,zIndex:1}}><Av user={other} size={68}/></div></div>
+      {me.gender==="female"?<div className="glass" style={{borderRadius:16,padding:16,marginBottom:20}}><p style={{fontSize:14,lineHeight:1.65}}>👑 <strong style={{color:"#FFD54F"}}>Your move, queen!</strong><br/><span style={{color:"rgba(240,234,226,.62)",fontSize:13}}>Reach out to {other.name} whenever you're ready!</span></p></div>:<div className="glass" style={{borderRadius:16,padding:16,marginBottom:20}}><p style={{fontSize:14,lineHeight:1.65}}>🌸 <strong style={{color:"#F48FB1"}}>{other.name}</strong> will reach out first.<br/><span style={{color:"rgba(240,234,226,.62)",fontSize:13}}>Be patient and respectful 💙</span></p></div>}
+      <button className="btn-p" onClick={onClose} style={{fontSize:16,padding:"15px"}}>Woohoo! 🎊</button>
     </div>
-  );
+  </div>;
 }
 
-/* ── ROOT ── */
+/* ROOT */
 function App(){
   const [screen,setScreen]=useState("landing");
   const [me,setMe]=useState(null);
@@ -430,78 +443,79 @@ function App(){
   const [matches,setMatches]=useState([]);
   const [tab,setTab]=useState("browse");
   const [newMatch,setNewMatch]=useState(null);
+  const [adminOk,setAdminOk]=useState(false);
 
   useEffect(()=>{
     const saved=load();
     if(saved){
-      const savedIds=(saved.allUsers||[]).map(u=>u.id);
-      const extras=SEED.filter(u=>!savedIds.includes(u.id));
+      const ids=(saved.allUsers||[]).map(u=>u.id);
+      const extras=SEED.filter(u=>!ids.includes(u.id));
       setAllUsers([...extras,...(saved.allUsers||[])]);
-      setLikes(saved.likes||{});
-      setMatches(saved.matches||[]);
-    } else { setAllUsers(SEED); }
+      setLikes(saved.likes||{});setMatches(saved.matches||[]);
+    }else setAllUsers(SEED);
   },[]);
 
   useEffect(()=>{if(allUsers.length>0)save({allUsers,likes,matches});},[allUsers,likes,matches]);
 
-  const handleSignup=user=>{setAllUsers(p=>[...p,user]);setMe(user);setScreen("app");setTab("browse");};
-  const handleLogin=user=>{setMe(user);setScreen("app");setTab("browse");};
-  const handleSignOut=()=>{setMe(null);setScreen("landing");setTab("browse");};
+  const doSignup=u=>{setAllUsers(p=>[...p,u]);setMe(u);setScreen("app");setTab("browse");};
+  const doLogin=u=>{setMe(u);setScreen("app");setTab("browse");};
+  const doSignOut=()=>{setMe(null);setScreen("landing");setTab("browse");};
 
-  const handleLike=targetId=>{
-    const myId=me.id;
+  const doLike=tid=>{
+    const mid=me.id;
     setLikes(prev=>{
-      const myL=prev[myId]||[];
-      if(myL.includes(targetId))return prev;
-      const updated={...prev,[myId]:[...myL,targetId]};
-      const theyLike=(prev[targetId]||[]).includes(myId);
-      if(theyLike){
-        const pair=[myId,targetId].sort();
+      const ml=prev[mid]||[];
+      if(ml.includes(tid))return prev;
+      const upd={...prev,[mid]:[...ml,tid]};
+      if((prev[tid]||[]).includes(mid)){
+        const pair=[mid,tid].sort();
         setMatches(m=>{
-          const already=m.some(p=>p[0]===pair[0]&&p[1]===pair[1]);
-          if(already)return m;
-          setNewMatch(allUsers.find(u=>u.id===targetId));
+          if(m.some(p=>p[0]===pair[0]&&p[1]===pair[1]))return m;
+          setNewMatch(allUsers.find(u=>u.id===tid));
           return [...m,pair];
         });
       }
-      return updated;
+      return upd;
     });
   };
 
-  const matchCount=me?matches.filter(m=>m.includes(me.id)).length:0;
+  const doDeleteUser=uid=>{
+    setAllUsers(p=>p.filter(u=>u.id!==uid));
+    setLikes(p=>{const u={...p};delete u[uid];Object.keys(u).forEach(k=>{u[k]=(u[k]||[]).filter(id=>id!==uid);});return u;});
+    setMatches(p=>p.filter(m=>!m.includes(uid)));
+  };
 
-  return(
-    <>
-      {screen==="landing"&&<Landing onGo={setScreen}/>}
-      {screen==="signup"&&<Signup onDone={handleSignup} existingNames={allUsers.map(u=>u.name.toLowerCase().trim())}/>}
-      {screen==="login"&&<Login onDone={handleLogin} allUsers={allUsers} onBack={()=>setScreen("landing")}/>}
-      {screen==="app"&&me&&(
-        <div style={{minHeight:"100dvh",display:"flex",flexDirection:"column"}}>
-          <div className="glass" style={{position:"sticky",top:0,zIndex:50,padding:"14px 20px",borderBottom:"1px solid rgba(255,255,255,.06)",display:"flex",alignItems:"center",justifyContent:"space-between"}}>
-            <div>
-              <span className="shimmer-text" style={{fontFamily:"'Cormorant Garamond',serif",fontSize:22,fontWeight:700}}>Trichy Connect</span>
-              <span style={{marginLeft:8,fontSize:11,color:"rgba(240,234,226,.28)",letterSpacing:1}}>🔒 IIM TRICHY</span>
-            </div>
-            <Av user={me} size={36}/>
-          </div>
-          <div style={{flex:1,overflowY:"auto",paddingBottom:80}}>
-            {tab==="browse"&&<BrowseTab me={me} allUsers={allUsers} likes={likes} onLike={handleLike}/>}
-            {tab==="matches"&&<MatchesTab me={me} allUsers={allUsers} likes={likes} matches={matches}/>}
-            {tab==="profile"&&<ProfileTab me={me} allUsers={allUsers} likes={likes} onSignOut={handleSignOut}/>}
-          </div>
-          <div className="glass" style={{position:"fixed",bottom:0,left:0,right:0,borderTop:"1px solid rgba(255,255,255,.06)",display:"flex",zIndex:50}}>
-            {[{id:"browse",icon:"🌸",label:"Browse"},{id:"matches",icon:"💞",label:"Matches",badge:matchCount},{id:"profile",icon:"✨",label:"Profile"}].map(({id,icon,label,badge})=>(
-              <button key={id} className={`nav-btn ${tab===id?"on":""}`} onClick={()=>setTab(id)}>
-                <span style={{fontSize:24,position:"relative"}}>{icon}{badge>0&&<span className="badge">{badge}</span>}</span>
-                {label}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-      {newMatch&&me&&<MatchModal other={newMatch} me={me} onClose={()=>setNewMatch(null)}/>}
-    </>
-  );
+  const doDeleteAll=()=>{localStorage.removeItem(LS);setAllUsers(SEED);setLikes({});setMatches([]);};
+
+  const mc=me?matches.filter(m=>m.includes(me.id)).length:0;
+
+  if(screen==="adminlogin")return<AdminLogin onSuccess={()=>{setAdminOk(true);setScreen("admin");}} onBack={()=>setScreen("landing")}/>;
+  if(screen==="admin"&&adminOk)return<AdminPanel allUsers={allUsers} likes={likes} matches={matches} onDeleteUser={doDeleteUser} onDeleteAll={doDeleteAll} onBack={()=>{setAdminOk(false);setScreen("landing");}}/>;
+
+  return<>
+    {screen==="landing"&&<Landing onGo={setScreen}/>}
+    {screen==="signup"&&<Signup onDone={doSignup} existingNames={allUsers.map(u=>u.name.toLowerCase().trim())}/>}
+    {screen==="login"&&<Login onDone={doLogin} allUsers={allUsers} onBack={()=>setScreen("landing")}/>}
+    {screen==="app"&&me&&<div style={{minHeight:"100dvh",display:"flex",flexDirection:"column"}}>
+      <div className="glass" style={{position:"sticky",top:0,zIndex:50,padding:"14px 20px",borderBottom:"1px solid rgba(255,255,255,.06)",display:"flex",alignItems:"center",justifyContent:"space-between"}}>
+        <div><span className="shimmer-text" style={{fontFamily:"'Cormorant Garamond',serif",fontSize:22,fontWeight:700}}>Trichy Connect</span><span style={{marginLeft:8,fontSize:11,color:"rgba(240,234,226,.28)",letterSpacing:1}}>🔒 IIM TRICHY</span></div>
+        <Av user={me} size={36}/>
+      </div>
+      <div style={{flex:1,overflowY:"auto",paddingBottom:80}}>
+        {tab==="browse"&&<BrowseTab me={me} allUsers={allUsers} likes={likes} onLike={doLike}/>}
+        {tab==="matches"&&<MatchesTab me={me} allUsers={allUsers} likes={likes} matches={matches}/>}
+        {tab==="profile"&&<ProfileTab me={me} allUsers={allUsers} likes={likes} onSignOut={doSignOut}/>}
+      </div>
+      <div className="glass" style={{position:"fixed",bottom:0,left:0,right:0,borderTop:"1px solid rgba(255,255,255,.06)",display:"flex",zIndex:50}}>
+        {[{id:"browse",icon:"🌸",label:"Browse"},{id:"matches",icon:"💞",label:"Matches",badge:mc},{id:"profile",icon:"✨",label:"Profile"}].map(({id,icon,label,badge})=>(
+          <button key={id} className={`nav-btn ${tab===id?"on":""}`} onClick={()=>setTab(id)}>
+            <span style={{fontSize:24,position:"relative"}}>{icon}{badge>0&&<span className="badge">{badge}</span>}</span>{label}
+          </button>
+        ))}
+      </div>
+    </div>}
+    {newMatch&&me&&<MatchModal other={newMatch} me={me} onClose={()=>setNewMatch(null)}/>}
+  </>;
 }
 
 ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
