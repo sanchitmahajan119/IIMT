@@ -75,6 +75,15 @@ const { useState, useEffect } = React;
 const ADMIN_PASSWORD = "IIMTrichy@admin2024";
 const PROGRAMS = ["MBA 2024–26","MBA 2025–27","MBA 2026–28","PGPM","FPM","Executive MBA"];
 const INTERESTS = ["Finance","Marketing","Consulting","Entrepreneurship","Tech","Operations","HR","Strategy","Research","Social Impact"];
+const LOOKING_FOR = [
+  {value:"casual",label:"Casual Dating",emoji:"🌿",desc:"Low-key, no pressure vibes"},
+  {value:"bff",label:"BFF",emoji:"🤝",desc:"Just here for the friendship"},
+  {value:"hookup",label:"Hookup",emoji:"🔥",desc:"Fun, no strings attached"},
+  {value:"serious",label:"Serious Relationship",emoji:"💍",desc:"Looking for something real"},
+  {value:"study",label:"Study Buddy",emoji:"📚",desc:"MBA grind together"},
+  {value:"open",label:"Something Else",emoji:"✨",desc:"Open — let's see where it goes"},
+];
+const lfInfo=v=>LOOKING_FOR.find(o=>o.value===v)||null;
 const SEED = [
   {id:"s1",name:"Aisha Sharma",gender:"female",program:"MBA 2024–26",interests:["Finance","Consulting"],bio:"Coffee enthusiast, case-comp addict, secret sunset chaser 🌅",age:23},
   {id:"s2",name:"Rohan Mehta",gender:"male",program:"MBA 2024–26",interests:["Marketing","Entrepreneurship"],bio:"Ex-engineer turned storyteller. IIM life = controlled chaos 🎯",age:24},
@@ -541,26 +550,34 @@ function Landing({onGo}){
 
 /* SIGNUP */
 function Signup({onDone,existingNames}){
-  const [step,setStep]=useState(1);const [f,setF]=useState({name:"",gender:"",program:"",age:"",bio:"",interests:[]});const [err,setErr]=useState("");
+  const [step,setStep]=useState(1);
+  const [f,setF]=useState({name:"",gender:"",program:"",age:"",bio:"",interests:[],lookingFor:""});
+  const [err,setErr]=useState("");
   const set=(k,v)=>setF(p=>({...p,[k]:v}));
   const toggle=i=>{const c=f.interests;c.includes(i)?set("interests",c.filter(x=>x!==i)):c.length<5&&set("interests",[...c,i]);};
-  const next=()=>{
+  const next1=()=>{
     if(!f.name.trim())return setErr("Please enter your name");
     if(existingNames.includes(f.name.trim().toLowerCase()))return setErr("Name already registered!");
     if(!f.gender)return setErr("Please select your gender");
     if(!f.program)return setErr("Please select your program");
     setErr("");setStep(2);
   };
-  const submit=()=>{
+  const next2=()=>{
     if(!f.bio.trim())return setErr("Please add a short bio!");
     if(f.interests.length<2)return setErr("Pick at least 2 interests");
-    onDone({id:"u_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),name:f.name.trim(),gender:f.gender,program:f.program,age:f.age?parseInt(f.age):null,bio:f.bio.trim(),interests:f.interests});
+    setErr("");setStep(3);
   };
+  const submit=()=>{
+    if(!f.lookingFor)return setErr("Please tell us what you're looking for!");
+    onDone({id:"u_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),name:f.name.trim(),gender:f.gender,program:f.program,age:f.age?parseInt(f.age):null,bio:f.bio.trim(),interests:f.interests,lookingFor:f.lookingFor});
+  };
+  const titles=["Welcome! Tell us about you 👋","Make it interesting ✨","What are you here for? 💭"];
+  const subs=["Your details stay within the community","This is your first impression","Be honest — it helps find the right match"];
   return<div style={{minHeight:"100dvh",display:"flex",flexDirection:"column",padding:"52px 24px 32px",maxWidth:440,margin:"0 auto"}}>
     <div className="au" style={{marginBottom:28}}>
-      <div style={{display:"flex",gap:8,marginBottom:24}}>{[1,2].map(n=><div key={n} className="progress-bar" style={{background:n<=step?"linear-gradient(90deg,#C2185B,#8B3A6B)":"rgba(255,255,255,.1)"}}/>)}</div>
-      <h2 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:30,fontWeight:700,marginBottom:4}}>{step===1?"Welcome! Tell us about you 👋":"Make it interesting ✨"}</h2>
-      <p style={{fontSize:13.5,color:"rgba(240,234,226,.45)"}}>{step===1?"Your details stay within the community":"This is your first impression"}</p>
+      <div style={{display:"flex",gap:8,marginBottom:24}}>{[1,2,3].map(n=><div key={n} className="progress-bar" style={{background:n<=step?"linear-gradient(90deg,#C2185B,#8B3A6B)":"rgba(255,255,255,.1)"}}/>)}</div>
+      <h2 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:30,fontWeight:700,marginBottom:4}}>{titles[step-1]}</h2>
+      <p style={{fontSize:13.5,color:"rgba(240,234,226,.45)"}}>{subs[step-1]}</p>
     </div>
     {step===1&&<div className="au" style={{display:"flex",flexDirection:"column",gap:18,flex:1}}>
       <div><label className="lbl">Full Name</label><input placeholder="e.g. Arjun Patel" value={f.name} onChange={e=>set("name",e.target.value)}/></div>
@@ -580,9 +597,29 @@ function Signup({onDone,existingNames}){
         <div style={{display:"flex",flexWrap:"wrap",gap:8}}>{INTERESTS.map(i=><span key={i} className={`tag ${f.interests.includes(i)?"on":""}`} onClick={()=>toggle(i)}>{i}</span>)}</div>
       </div>
     </div>}
+    {step===3&&<div className="au" style={{display:"flex",flexDirection:"column",gap:10,flex:1}}>
+      <p style={{fontSize:13,color:"rgba(240,234,226,.42)",marginBottom:4,lineHeight:1.6}}>This shows on your profile. Pick what feels honest — no judgment here.</p>
+      {LOOKING_FOR.map(opt=>(
+        <button key={opt.value} onClick={()=>set("lookingFor",opt.value)} style={{
+          background:f.lookingFor===opt.value?"linear-gradient(135deg,rgba(194,24,91,.28),rgba(139,58,107,.28))":"rgba(255,255,255,.03)",
+          border:f.lookingFor===opt.value?"1.5px solid #C2185B":"1.5px solid rgba(255,255,255,.09)",
+          borderRadius:16,padding:"13px 16px",cursor:"pointer",textAlign:"left",
+          transition:"all .2s",display:"flex",alignItems:"center",gap:14,width:"100%"
+        }}>
+          <span style={{fontSize:26,flexShrink:0}}>{opt.emoji}</span>
+          <div style={{flex:1}}>
+            <div style={{fontWeight:600,fontSize:14,color:f.lookingFor===opt.value?"#fff":"#F0EAE2",marginBottom:2}}>{opt.label}</div>
+            <div style={{fontSize:11.5,color:"rgba(240,234,226,.4)"}}>{opt.desc}</div>
+          </div>
+          {f.lookingFor===opt.value&&<span style={{color:"#F48FB1",fontSize:18,flexShrink:0}}>✓</span>}
+        </button>
+      ))}
+    </div>}
     {err&&<p className="err">{err}</p>}
     <div style={{marginTop:24,display:"flex",gap:12}}>
-      {step===1?<button className="btn-p" onClick={next}>Continue →</button>:<><button className="btn-o" onClick={()=>{setStep(1);setErr("");}} style={{maxWidth:120}}>← Back</button><button className="btn-p" onClick={submit}>Join Now 🌸</button></>}
+      {step===1&&<button className="btn-p" onClick={next1}>Continue →</button>}
+      {step===2&&<><button className="btn-o" onClick={()=>{setStep(1);setErr("");}} style={{maxWidth:120}}>← Back</button><button className="btn-p" onClick={next2}>Continue →</button></>}
+      {step===3&&<><button className="btn-o" onClick={()=>{setStep(2);setErr("");}} style={{maxWidth:120}}>← Back</button><button className="btn-p" onClick={submit}>Join Now 🌸</button></>}
     </div>
   </div>;
 }
@@ -607,16 +644,18 @@ function Login({onDone,allUsers,onBack}){
 
 /* BROWSE */
 function BrowseTab({me,allUsers,likes,onLike}){
-  const [filter,setFilter]=useState("all");const [search,setSearch]=useState("");const [sel,setSel]=useState(null);
+  const [filter,setFilter]=useState("all");const [lfFilter,setLfFilter]=useState("all");const [search,setSearch]=useState("");const [sel,setSel]=useState(null);
   const others=allUsers.filter(u=>u.id!==me.id);
   const visible=others.filter(u=>{
     if(filter==="female"&&u.gender!=="female")return false;
     if(filter==="male"&&u.gender!=="male")return false;
+    if(lfFilter!=="all"&&u.lookingFor!==lfFilter)return false;
     if(search&&!u.name.toLowerCase().includes(search.toLowerCase()))return false;
     return true;
   });
   if(sel){
     const liked=(likes[me.id]||[]).includes(sel.id);
+    const lf=lfInfo(sel.lookingFor);
     return<div className="slide" style={{padding:"20px",maxWidth:480,margin:"0 auto"}}>
       <button onClick={()=>setSel(null)} style={{background:"none",border:"none",color:"rgba(240,234,226,.55)",cursor:"pointer",fontSize:14,marginBottom:20,display:"flex",alignItems:"center",gap:6,padding:0}}>← Back to community</button>
       <div className="glass" style={{borderRadius:24,padding:28}}>
@@ -625,6 +664,14 @@ function BrowseTab({me,allUsers,likes,onLike}){
           <h2 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:28,fontWeight:700,marginTop:16,marginBottom:4}}>{sel.name}</h2>
           <p style={{color:"rgba(240,234,226,.45)",fontSize:13.5}}>{gsym(sel.gender)} · {sel.program}{sel.age?` · ${sel.age} yrs`:""}</p>
         </div>
+        {lf&&<div style={{background:"linear-gradient(135deg,rgba(194,24,91,.14),rgba(139,58,107,.14))",border:"1px solid rgba(194,24,91,.3)",borderRadius:16,padding:"14px 18px",marginBottom:18,display:"flex",alignItems:"center",gap:14}}>
+          <span style={{fontSize:28,flexShrink:0}}>{lf.emoji}</span>
+          <div>
+            <div style={{fontSize:10.5,fontWeight:600,letterSpacing:.8,textTransform:"uppercase",color:"rgba(240,234,226,.38)",marginBottom:3}}>Looking for</div>
+            <div style={{fontWeight:700,fontSize:16,color:"#F48FB1"}}>{lf.label}</div>
+            <div style={{fontSize:12,color:"rgba(240,234,226,.42)",marginTop:1}}>{lf.desc}</div>
+          </div>
+        </div>}
         <div className="glass" style={{borderRadius:16,padding:"14px 18px",marginBottom:18}}><p style={{fontStyle:"italic",color:"rgba(240,234,226,.82)",lineHeight:1.7,fontSize:15}}>"{sel.bio}"</p></div>
         <div style={{marginBottom:24}}><label className="lbl" style={{marginBottom:10}}>Interests</label><div style={{display:"flex",flexWrap:"wrap",gap:8}}>{sel.interests.map(i=><span key={i} className="tag">{i}</span>)}</div></div>
         <button className="btn-p" onClick={()=>{if(!liked){onLike(sel.id);setSel(null);}}} disabled={liked} style={{fontSize:16,padding:"16px",background:liked?"rgba(255,255,255,.07)":undefined}}>
@@ -636,12 +683,17 @@ function BrowseTab({me,allUsers,likes,onLike}){
   }
   return<div style={{padding:"20px",maxWidth:480,margin:"0 auto"}}>
     <div className="au" style={{marginBottom:18}}><h2 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:26,fontWeight:700,marginBottom:3}}>Community 🌸</h2><p style={{fontSize:13,color:"rgba(240,234,226,.38)"}}>{others.length} members · IIM Trichy</p></div>
-    <div className="au1" style={{marginBottom:14}}><input placeholder="Search by name..." value={search} onChange={e=>setSearch(e.target.value)}/></div>
-    <div className="au1" style={{display:"flex",gap:8,marginBottom:20}}>{[["all","All 🌟"],["female","♀ Women"],["male","♂ Men"]].map(([v,l])=><span key={v} className={`tag ${filter===v?"on":""}`} onClick={()=>setFilter(v)}>{l}</span>)}</div>
+    <div className="au1" style={{marginBottom:12}}><input placeholder="Search by name..." value={search} onChange={e=>setSearch(e.target.value)}/></div>
+    <div className="au1" style={{display:"flex",gap:8,marginBottom:10,flexWrap:"wrap"}}>{[["all","All 🌟"],["female","♀ Women"],["male","♂ Men"]].map(([v,l])=><span key={v} className={`tag ${filter===v?"on":""}`} onClick={()=>setFilter(v)}>{l}</span>)}</div>
+    <div className="au1" style={{display:"flex",gap:7,marginBottom:20,overflowX:"auto",paddingBottom:4}}>
+      <span className={`tag ${lfFilter==="all"?"on":""}`} onClick={()=>setLfFilter("all")} style={{whiteSpace:"nowrap",flexShrink:0}}>All vibes</span>
+      {LOOKING_FOR.map(o=><span key={o.value} className={`tag ${lfFilter===o.value?"on":""}`} onClick={()=>setLfFilter(o.value)} style={{whiteSpace:"nowrap",flexShrink:0}}>{o.emoji} {o.label}</span>)}
+    </div>
     <div style={{display:"flex",flexDirection:"column",gap:12}}>
       {visible.length===0&&<div style={{textAlign:"center",padding:"40px 0",color:"rgba(240,234,226,.3)"}}><div style={{fontSize:40,marginBottom:12}}>🔍</div><p>No members found</p></div>}
       {visible.map((u,i)=>{
         const liked=(likes[me.id]||[]).includes(u.id);
+        const lf=lfInfo(u.lookingFor);
         return<div key={u.id} className="card au" style={{animationDelay:`${i*.05}s`}} onClick={()=>setSel(u)}>
           <div style={{display:"flex",alignItems:"center",gap:14}}>
             <Av user={u} size={50}/>
@@ -652,7 +704,10 @@ function BrowseTab({me,allUsers,likes,onLike}){
             </div>
             <button className={`heart-btn ${liked?"liked":""}`} onClick={e=>{e.stopPropagation();if(!liked)onLike(u.id);}}>{liked?"💜":"🤍"}</button>
           </div>
-          {u.interests.length>0&&<div style={{marginTop:12,display:"flex",flexWrap:"wrap",gap:6}}>{u.interests.slice(0,4).map(i=><span key={i} className="tag" style={{fontSize:11,padding:"3px 10px"}}>{i}</span>)}{u.interests.length>4&&<span className="tag" style={{fontSize:11,padding:"3px 10px"}}>+{u.interests.length-4}</span>}</div>}
+          <div style={{marginTop:11,display:"flex",flexWrap:"wrap",gap:6,alignItems:"center"}}>
+            {lf&&<span style={{background:"rgba(194,24,91,.13)",border:"1px solid rgba(194,24,91,.28)",borderRadius:20,padding:"3px 11px",fontSize:11.5,color:"#F48FB1",fontWeight:500,display:"inline-flex",alignItems:"center",gap:4}}>{lf.emoji} {lf.label}</span>}
+            {u.interests.slice(0,3).map(i=><span key={i} className="tag" style={{fontSize:11,padding:"3px 10px"}}>{i}</span>)}{u.interests.length>3&&<span className="tag" style={{fontSize:11,padding:"3px 10px"}}>+{u.interests.length-3}</span>}
+          </div>
         </div>;
       })}
     </div>
@@ -680,12 +735,14 @@ function MatchesTab({me,allUsers,likes,matches}){
         {mine.map((pair,i)=>{
           const o=other(pair);if(!o)return null;
           const fem=[me,o].find(u=>u.gender==="female");const iF=me.gender==="female";
+          const lf=lfInfo(o.lookingFor);
           return<div key={i} className="match-card au" style={{animationDelay:`${i*.08}s`}}>
             <div style={{display:"flex",alignItems:"center",gap:14}}>
               <Av user={o} size={56}/>
               <div style={{flex:1}}>
                 <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:4}}><span style={{fontWeight:600,fontSize:15}}>{o.name}</span><span style={{fontSize:20}}>💞</span></div>
-                <p style={{fontSize:12,color:"rgba(240,234,226,.42)",marginBottom:8}}>{o.program}</p>
+                <p style={{fontSize:12,color:"rgba(240,234,226,.42)",marginBottom:6}}>{o.program}</p>
+                {lf&&<span style={{display:"inline-flex",alignItems:"center",gap:5,background:"rgba(194,24,91,.13)",border:"1px solid rgba(194,24,91,.28)",borderRadius:20,padding:"3px 11px",fontSize:11.5,color:"#F48FB1",fontWeight:500,marginBottom:8}}>{lf.emoji} {lf.label}</span>}
                 {fem?<div style={{background:iF?"rgba(255,215,0,.12)":"rgba(194,24,91,.1)",borderRadius:10,padding:"7px 12px",fontSize:12.5,lineHeight:1.5}}>
                   {iF?<span>👑 <strong style={{color:"#FFD54F"}}>Your move!</strong> Reach out to {o.name} whenever you're ready.</span>:<span>🌸 Waiting for <strong style={{color:"#F48FB1"}}>{o.name}</strong> to initiate 💙</span>}
                 </div>:<div style={{background:"rgba(144,202,249,.1)",borderRadius:10,padding:"7px 12px",fontSize:12.5}}>🤝 Either of you can reach out!</div>}
@@ -701,12 +758,21 @@ function MatchesTab({me,allUsers,likes,matches}){
 
 /* PROFILE */
 function ProfileTab({me,allUsers,likes,onSignOut}){
+  const lf=lfInfo(me.lookingFor);
   return<div style={{padding:"20px",maxWidth:480,margin:"0 auto"}}>
     <div className="au" style={{textAlign:"center",marginBottom:28}}>
       <Av user={me} size={84}/>
       <h2 style={{fontFamily:"'Cormorant Garamond',serif",fontSize:28,fontWeight:700,marginTop:16,marginBottom:4}}>{me.name}</h2>
       <p style={{color:"rgba(240,234,226,.45)",fontSize:13.5}}>{gsym(me.gender)} · {me.program}{me.age?` · ${me.age} yrs`:""}</p>
     </div>
+    {lf&&<div className="au1" style={{background:"linear-gradient(135deg,rgba(194,24,91,.12),rgba(139,58,107,.12))",border:"1px solid rgba(194,24,91,.25)",borderRadius:16,padding:"14px 18px",marginBottom:14,display:"flex",alignItems:"center",gap:14}}>
+      <span style={{fontSize:26,flexShrink:0}}>{lf.emoji}</span>
+      <div>
+        <div style={{fontSize:10.5,fontWeight:600,letterSpacing:.8,textTransform:"uppercase",color:"rgba(240,234,226,.38)",marginBottom:2}}>You're looking for</div>
+        <div style={{fontWeight:700,fontSize:15,color:"#F48FB1"}}>{lf.label}</div>
+        <div style={{fontSize:12,color:"rgba(240,234,226,.4)"}}>{lf.desc}</div>
+      </div>
+    </div>}
     <div className="au1 glass" style={{borderRadius:20,padding:"18px 20px",marginBottom:14}}><label className="lbl" style={{marginBottom:8}}>Bio</label><p style={{fontSize:15,lineHeight:1.7,fontStyle:"italic",color:"rgba(240,234,226,.8)"}}>"{me.bio}"</p></div>
     <div className="au1 glass" style={{borderRadius:20,padding:"18px 20px",marginBottom:14}}><label className="lbl" style={{marginBottom:10}}>Interests</label><div style={{display:"flex",flexWrap:"wrap",gap:8}}>{me.interests.map(i=><span key={i} className="tag on">{i}</span>)}</div></div>
     <div className="au2" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12,marginBottom:20}}>
